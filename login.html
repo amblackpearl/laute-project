@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Sign Up — LAUTÉ Hotel & Resort</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --blue: #305c7d;
+            --blue-mid: #3a6d93;
+            --blue-light: #e8eef4;
+            --blue-pale: #f2f5f9;
+            --terra: #AD5036;
+            --terra-light: #c2613f;
+            --terra-dark: #8f422d;
+            --terra-pale: #fdf0ec;
+            --dark: #332D2B;
+            --white: #FFFFFF;
+            --light: #FAF9F7;
+            --muted: rgba(51, 45, 43, 0.55);
+            --border: rgba(51, 45, 43, 0.1);
+            --border-blue: rgba(48, 92, 125, 0.15);
+            --error: #d64545;
+            --error-bg: #fef2f2;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--white);
+            color: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background: var(--terra);
+            color: var(--white);
+        }
+
+        .auth-layout {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 100vh;
+        }
+
+        /* LEFT VISUAL */
+        .auth-visual {
+            position: relative;
+            overflow: hidden;
+            background: var(--blue);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 56px;
+        }
+
+        .auth-visual::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(51, 45, 43, 0.55) 100%);
+            z-index: 1;
+        }
+
+        .visual-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background-image: url('https://static.thehoneycombers.com/wp-content/uploads/sites/4/2022/09/puri-santrian-resort-best-hotels-in-sanur-bali-indonesia-beach.jpg');
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.7) saturate(0.8);
+            transition: transform 8s ease;
+        }
+
+        .auth-visual:hover .visual-bg {
+            transform: scale(1.05);
+        }
+
+        .visual-logo {
+            position: absolute;
+            top: 40px;
+            left: 56px;
+            z-index: 2;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.55rem;
+            color: var(--white);
+            text-decoration: none;
+            letter-spacing: 3px;
+            font-weight: 600;
+        }
+
+        .auth-back {
+            position: absolute;
+            top: 22px;
+            right: 24px;
+            z-index: 3;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 0.72rem;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s;
+            font-weight: 500;
+        }
+
+        .auth-back:hover {
+            color: var(--white);
+        }
+
+        .visual-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .visual-content blockquote {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-style: italic;
+            line-height: 1.3;
+            margin-bottom: 18px;
+            color: var(--white);
+        }
+
+        .visual-content p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.88rem;
+            font-weight: 300;
+            line-height: 1.75;
+        }
+
+        .visual-badges {
+            display: flex;
+            gap: 10px;
+            margin-top: 28px;
+        }
+
+        .vis-badge {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            font-size: 0.65rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.85);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+        }
+
+        .vis-badge i {
+            font-size: 0.7rem;
+            color: var(--terra-light);
+        }
+
+        .visual-stats {
+            display: flex;
+            gap: 32px;
+            margin-top: 40px;
+            padding-top: 32px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .v-stat {
+            text-align: center;
+        }
+
+        .v-stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--white);
+            line-height: 1;
+            font-weight: 500;
+        }
+
+        .v-stat-label {
+            font-size: 0.62rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 6px;
+            font-weight: 500;
+        }
+
+        /* RIGHT PANEL */
+        .auth-form-panel {
+            background: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 72px 64px;
+            border-left: 1px solid var(--border);
+        }
+
+        /* TABS */
+        .auth-tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 44px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--muted);
+            cursor: pointer;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.78rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 14px 0;
+            margin-right: 40px;
+            border-bottom: 2px solid transparent;
+            transition: all 0.25s;
+            margin-bottom: -2px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn i {
+            font-size: 0.72rem;
+            transition: color 0.25s;
+        }
+
+        .tab-btn:hover {
+            color: var(--dark);
+        }
+
+        .tab-btn.active {
+            color: var(--terra);
+            border-bottom-color: var(--terra);
+        }
+
+        .tab-btn.active i {
+            color: var(--terra);
+        }
+
+        /* FORM */
+        .form-panel {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .form-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-sub {
+            color: var(--muted);
+            font-size: 0.88rem;
+            margin-bottom: 36px;
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        .form-sub a {
+            color: var(--terra);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .form-sub a:hover {
+            color: var(--terra-dark);
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .field-group label {
+            font-size: 0.68rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--blue);
+            font-weight: 600;
+        }
+
+        .field-group input {
+            background: var(--light);
+            border: 1.5px solid var(--border);
+            color: var(--dark);
+            padding: 14px 16px;
+            font-size: 0.9rem;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            outline: none;
+            transition: border-color 0.25s, box-shadow 0.25s;
+            width: 100%;
+        }
+
+        .field-group input:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(48, 92, 125, 0.08);
+        }
+
+        .field-group input.error {
+            border-color: var(--error);
+            box-shadow: 0 0 0 3px rgba(214, 69, 69, 0.08);
+        }
+
+        .field-group input::placeholder {
+            color: rgba(51, 45, 43, 0.35);
+        }
+
+        .field-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .password-wrap {
+            position: relative;
+        }
+
+        .password-wrap input {
+            padding-right: 48px;
+        }
+
+        .toggle-pw {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--muted);
+            cursor: pointer;
+            font-size: 0.95rem;
+            padding: 4px;
+            border-radius: 4px;
+            transition: color 0.2s;
+            line-height: 1;
+        }
+
+        .toggle-pw:hover {
+            color: var(--dark);
+            background: var(--light);
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            margin-top: 4px;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            color: var(--muted);
+            font-weight: 300;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            accent-color: var(--terra);
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        .form-options a {
+            font-size: 0.78rem;
+            color: var(--blue);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .form-options a:hover {
+            color: var(--terra);
+        }
+
+        .btn-terra {
+            width: 100%;
+            background: var(--terra);
+            color: var(--white);
+            padding: 16px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            border: 1.5px solid var(--terra);
+            cursor: pointer;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .btn-terra:hover {
+            background: var(--terra-dark);
+            border-color: var(--terra-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(173, 80, 54, 0.25);
+        }
+
+        .btn-terra i {
+            font-size: 0.72rem;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 4px 0 20px;
+            color: var(--muted);
+            font-size: 0.72rem;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .social-btns {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-social {
+            flex: 1;
+            background: transparent;
+            border: 1.5px solid var(--border);
+            color: var(--muted);
+            padding: 13px;
+            font-size: 0.78rem;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.25s;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-social:hover {
+            border-color: var(--blue);
+            color: var(--blue);
+            background: var(--blue-pale);
+        }
+
+        .btn-social i {
+            font-size: 0.9rem;
+        }
+
+        .social-btn-label {
+            font-size: 0.62rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 12px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .terms-note {
+            font-size: 0.78rem;
+            color: var(--muted);
+            margin-top: 24px;
+            line-height: 1.7;
+            text-align: center;
+            font-weight: 300;
+        }
+
+        .terms-note a {
+            color: var(--terra);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .terms-note a:hover {
+            color: var(--terra-dark);
+        }
+
+        /* MEMBER PERKS */
+        .member-perks {
+            background: var(--blue-pale);
+            border: 1px solid var(--border-blue);
+            padding: 24px;
+            margin-bottom: 28px;
+        }
+
+        .member-perks h4 {
+            font-size: 0.68rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--blue);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .member-perks h4 i {
+            color: var(--terra);
+            font-size: 0.75rem;
+        }
+
+        .perk {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+            font-size: 0.82rem;
+            color: var(--muted);
+            font-weight: 300;
+        }
+
+        .per-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--terra-pale);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--terra);
+            font-size: 0.6rem;
+        }
+
+        /* ERROR */
+        .error-msg {
+            background: var(--error-bg);
+            border: 1px solid rgba(214, 69, 69, 0.2);
+            border-left: 3px solid var(--error);
+            color: var(--error);
+            padding: 14px 18px;
+            font-size: 0.82rem;
+            margin-bottom: 20px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            font-weight: 400;
+        }
+
+        .error-msg.show {
+            display: flex;
+        }
+
+        .error-msg i {
+            font-size: 0.9rem;
+        }
+
+        /* PASSWORD STRENGTH */
+        .pw-strength {
+            margin-top: 8px;
+        }
+
+        .pw-strength-bar {
+            height: 3px;
+            background: var(--border);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 6px;
+        }
+
+        .pw-strength-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 2px;
+            transition: width 0.3s,
+                background 0.3s;
+        }
+
+        .pw-strength-label {
+            font-size: 0.68rem;
+            letter-spacing: 1px;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        /* SUCCESS */
+        .success-screen {
+            text-align: center;
+            padding: 40px 20px;
+            display: none;
+        }
+
+        .success-screen.show {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .success-icon-wrap {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--terra-pale);
+            border: 1px solid var(--terra);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+        }
+
+        .success-icon-wrap i {
+            font-size: 2rem;
+            color: var(--terra);
+        }
+
+        .success-screen h2 {
+            font-family: 'Playfair Display',
+                serif;
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .success-screen p {
+            color: var(--muted);
+            font-size: 0.88rem;
+            max-width: 360px;
+            margin: 0 auto 28px;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        @media (max-width: 800px) {
+            .auth-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .auth-visual {
+                display: none;
+            }
+
+            .auth-form-panel {
+                padding: 48px 28px;
+            }
+
+            .field-row {
+                grid-template-columns: 1fr;
+            }
+
+            .auth-back {
+                position: static;
+                margin-bottom: 24px;
+            }
+
+            .social-btn-label {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="auth-layout">
+
+        <!-- LEFT VISUAL -->
+        <div class="auth-visual">
+            <a class="visual-logo" href="index.html">LAUTÉ</a>
+            <a class="auth-back" href="index.html"><i class="fas fa-arrow-left" style="font-size:0.65rem;"></i> Back to
+                LAUTÉ</a>
+            <div class="visual-bg"></div>
+            <div class="visual-content">
+                <blockquote>"No frills, but clean,<br>relaxed, and <em>yours.</em></blockquote>
+                <p>Family-run boutique hotel in the heart of Sanur, Bali.<br>Where comfort meets tropical charm.</p>
+                <div class="visual-badges">
+                    <div class="vis-badge"><i class="fas fa-star"></i> Top Rated 2024</div>
+                    <div class="vis-badge"><i class="fas fa-leaf"></i> Eco Friendly</div>
+                    <div class="vis-badge"><i class="fas fa-location-dot"></i> Sanur, Bali</div>
+                </div>
+                <div class="visual-stats">
+                    <div class="v-stat">
+                        <div class="v-stat-num">4</div>
+                        <div class="v-stat-label">Room Types</div>
+                    </div>
+                    <div class="v-stat">
+                        <div class="v-stat-num">23</div>
+                        <div class="v-stat-label">Bedrooms</div>
+                    </div>
+                    <div class="v-stat">
+                        <div class="v-stat-num">2</div>
+                        <div class="v-stat-label">Terraces</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT FORM -->
+        <div class="auth-form-panel">
+
+            <div class="auth-tabs">
+                <button class="tab-btn active" onclick="showTab('login', this)"><i class="fas fa-sign-in-alt"></i> Sign
+                    In</button>
+                <button class="tab-btn" onclick="showTab('signup', this)"><i class="fas fa-user-plus"></i> Create
+                    Account</button>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <div class="form-panel active" id="tab-login">
+                <div class="form-title">Welcome Back</div>
+                <div class="form-sub">Sign in to manage your bookings and preferences.</div>
+
+                <div class="error-msg" id="login-error">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span>Incorrect email or password. Please try again.</span>
+                </div>
+
+                <div class="field-group">
+                    <label><i class="fas fa-envelope" style="margin-right:6px;"></i> Email Address</label>
+                    <input type="email" id="login-email" placeholder="your@email.com">
+                </div>
+                <div class="field-group">
+                    <label><i class="fas fa-lock" style="margin-right:6px;"></i> Password</label>
+                    <div class="password-wrap">
+                        <input type="password" id="login-pw" placeholder="•••••••••">
+                        <button class="toggle-pw" onclick="togglePw('login-pw', this)"><i
+                                class="fas fa-eye"></i></button>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox"> Remember me
+                    </label>
+                    <a href="#"><i class="fas fa-key" style="margin-right:4px;font-size:0.68rem;"></i> Forgot
+                        password?</a>
+                </div>
+
+                <button class="btn-terra" onclick="handleLogin()"><i class="fas fa-sign-in-alt"></i> Sign In</button>
+
+                <div class="divider">or continue with</div>
+                <div class="social-btn-label">Sign in with your preferred provider</div>
+                <div class="social-btns">
+                    <button class="btn-social"><i class="fab fa-google"></i> Google</button>
+                    <button class="btn-social"><i class="fab fa-facebook-f"></i> Facebook</button>
+                </div>
+
+                <div class="terms-note">
+                    Don't have an account? <a href="#" onclick="showTabByName('signup')">Create one free <i
+                            class="fas fa-arrow-right" style="font-size:0.65rem;margin-left:4px;"></i></a>
+                </div>
+            </div>
+
+            <!-- SIGNUP FORM -->
+            <div class="form-panel" id="tab-signup">
+                <div class="form-title">Create Account</div>
+                <div class="form-sub">Join LAUTÉ to manage your bookings easily and access exclusive member rates.</div>
+
+                <div class="member-perks">
+                    <h4><i class="fas fa-crown"></i> Member Benefits</h4>
+                    <div class="perk">
+                        <span class="per-icon"><i class="fas fa-calendar-check"></i></span>
+                        View and manage all your bookings in one place
+                    </div>
+                    <div class="perk">
+                        <span class="per-icon"><i class="fas fa-tag"></i></span>
+                        Early access to special rates and offers
+                    </div>
+                    <div class="perk">
+                        <span class="per-icon"><i class="fas fa-bolt"></i></span>
+                        Faster checkout — no re-entering details
+                    </div>
+                </div>
+
+                <div class="field-row">
+                    <div class="field-group"><label><i class="fas fa-user" style="margin-right:6px;"></i> First
+                            Name</label>
+                        <input type="text" id="reg-fname" placeholder="John">
+                    </div>
+                    <div class="field-group"><label><i class="fas fa-user" style="margin-right:6px;"></i> Last
+                            Name</label>
+                        <input type="text" id="reg-lname" placeholder="Doe">
+                    </div>
+                </div>
+
+                <div class="field-group"><label><i class="fas fa-envelope" style="margin-right:6px;"></i> Email
+                        Address</label>
+                    <input type="email" id="reg-email" placeholder="your@email.com">
+                </div>
+                <div class="field-group"><label><i class="fas fa-phone" style="margin-right:6px;"></i> Phone
+                        Number</label>
+                    <input type="tel" id="reg-phone" placeholder="+62 812 345 678">
+                </div>
+                <div class="field-group">
+                    <label><i class="fas fa-lock" style="margin-right:6px;"></i> Password</label>
+                    <div class="password-wrap">
+                        <input type="password" id="reg-pw" placeholder="Min. 8 characters"
+                            oninput="checkPwStrength(this.value)">
+                        <button class="toggle-pw" onclick="togglePw('reg-pw', this)"><i class="fas fa-eye"></i></button>
+                    </div>
+                    <div class="pw-strength" id="pw-strength">
+                        <div class="pw-strength-bar">
+                            <div class="pw-strength-fill" id="pw-fill"></div>
+                        </div>
+                        <div class="pw-strength-label" id="pw-label">Weak</div>
+                    </div>
+                </div>
+                <div class="field-group">
+                    <label><i class="fas fa-lock" style="margin-right:6px;"></i> Confirm Password</label>
+                    <div class="password-wrap">
+                        <input type="password" id="reg-pw2" placeholder="Repeat password">
+                        <button class="toggle-pw" onclick="togglePw('reg-pw2', this)"><i
+                                class="fas fa-eye"></i></button>
+                    </div>
+                </div>
+
+                <div style="margin-bottom:24px;margin-top:4px;">
+                    <label class="checkbox-label" style="margin-bottom:12px;display:flex;">
+                        <input type="checkbox" id="agree-terms" style="margin-top:2px;flex-shrink:0;">
+                        <span style="margin-left:10px;font-size:0.82rem;">I agree to the <a href="#"
+                                style="color:var(--terra);text-decoration:none;">Terms of Service</a> and <a href="#"
+                                style="color:var(--terra);text-decoration:none;">Privacy Policy</a></span>
+                    </label>
+                </div>
+
+                <button class="btn-terra" onclick="handleSignup()"><i class="fas fa-user-plus"></i> Create
+                    Account</button>
+
+                <div class="divider">or sign up with</div>
+                <div class="social-btn-label">Create account with your preferred provider</div>
+                <div class="social-btns">
+                    <button class="btn-social"><i class="fab fa-google"></i> Google</button>
+                    <button class="btn-social"><i class="fab fa-facebook-f"></i> Facebook</button>
+                </div>
+
+                <div class="terms-note">
+                    Already have an account? <a href="#" onclick="showTabByName('login')">Sign in <i
+                            class="fas fa-arrow-right" style="font-size:0.6rem;margin-left:4px;"></i></a>
+                </div>
+            </div>
+
+            <!-- SUCCESS SCREEN -->
+            <div class="success-screen" id="success-screen">
+                <div class="success-icon-wrap"><i class="fas fa-check"></i></div>
+                <h2>Welcome to LAUTÉ!</h2>
+                <p>Your account has been created successfully. You can now manage bookings and access exclusive member
+                    rates.</p>
+                <a href="index.html" class="btn-terra" style="display:inline-flex;"><i class="fas fa-home"></i> Go to
+                    Homepage</a>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function showTab(name, btn) {
+            document.getElementById('success-screen').classList.remove('show');
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.form-panel').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('tab-' + name).classList.add('active');
+        }
+
+        function showTabByName(name) {
+            const btn = name === 'login'
+                ? document.querySelectorAll('.tab-btn')[0]
+                : document.querySelectorAll('.tab-btn')[1];
+            showTab(name, btn);
+            return false;
+        }
+
+        function togglePw(id, btn) {
+            const input = document.getElementById(id);
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.innerHTML = '<i class="fas fa-eye-slash"></i>';
+            } else {
+                input.type = 'password';
+                btn.innerHTML = '<i class="fas fa-eye"></i>';
+            }
+        }
+
+        function handleLogin() {
+            const email = document.getElementById('login-email').value.trim();
+            const pw = document.getElementById('login-pw').value;
+            const err = document.getElementById('login-error');
+            err.classList.remove('show');
+            if (!email || !pw) {
+                err.querySelector('span').textContent = 'Please enter your email and password.';
+                err.classList.add('show');
+                return;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                err.querySelector('span').textContent = 'Please enter a valid email address.';
+                err.classList.add('show');
+                return;
+            }
+            document.getElementById('login-error').classList.remove('show');
+            alert('Login successful! Welcome back to LAUTÉ Hotel & Resort.');
+            window.location.href = 'index.html';
+        }
+
+        function handleSignup() {
+            const fname = document.getElementById('reg-fname').value.trim();
+            const lname = document.getElementById('reg-lname').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const pw = document.getElementById('reg-pw').value;
+            const pw2 = document.getElementById('reg-pw2').value;
+            const agreed = document.getElementById('agree-terms').checked;
+            if (!fname || !lname) {
+                alert('Please fill in your first and last name.');
+                return;
+            }
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                alert('Please enter a valid email address.');
+                return;
+            }
+            if (!pw || pw.length < 8) {
+                alert('Password must be at least 8 characters.');
+                return;
+            }
+            if (pw !== pw2) {
+                alert('Passwords do not match.');
+                return;
+            }
+            if (!agreed) {
+                alert('Please agree to the Terms of Service to continue.');
+                return;
+            }
+
+            document.querySelectorAll('.form-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById('success-screen').classList.add('show');
+        }
+
+        function checkPwStrength(pw) {
+            const bar = document.getElementById('pw-strength');
+            const fill = document.getElementById('pw-fill');
+            const label = document.getElementById('pw-label');
+            if (!pw) {
+                bar.style.display = 'none';
+                return;
+            }
+            bar.style.display = 'block';
+            let score = 0;
+            if (pw.length >= 8) score++;
+            if (pw.length >= 12) score++;
+            if (/[A-Z]/.test(pw)) score++;
+            if (/[0-9]/.test(pw)) score++;
+            if (/[^A-Za-z0-9]/.test(pw)) score++;
+            const levels = [
+                { pct: '20%', color: '#d64545', text: 'Very Weak' },
+                { pct: '40%', color: '#e07c2a', text: 'Weak' },
+                { pct: '60%', color: '#e0b52a', text: 'Fair' },
+                { pct: '80%', color: '#8bc34a', text: 'Good' },
+                { pct: '100%', color: '#5cb85c', text: 'Strong' },
+            ];
+            const lvl = levels[Math.min(score, 4)];
+            fill.style.width = lvl.pct;
+            fill.style.background = lvl.color;
+            label.textContent = lvl.text;
+            label.style.color = lvl.color;
+        }
+    </script>
+</body>
+
+</html>

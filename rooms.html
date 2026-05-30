@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rooms — LAUTÉ Hotel & Resort</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --blue: #305c7d;
+            --blue-mid: #3a6d93;
+            --blue-light: #e8eef4;
+            --blue-pale: #f2f5f9;
+            --terra: #AD5036;
+            --terra-light: #c2613f;
+            --terra-dark: #8f422d;
+            --terra-pale: #fdf0ec;
+            --dark: #332D2B;
+            --white: #FFFFFF;
+            --light: #FAF9F7;
+            --muted: rgba(51, 45, 43, 0.55);
+            --border: rgba(51, 45, 43, 0.1);
+            --border-blue: rgba(48, 92, 125, 0.15);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background: var(--terra);
+            color: var(--white);
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 56px;
+            height: 72px;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 1px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.55rem;
+            color: var(--dark);
+            text-decoration: none;
+            letter-spacing: 3px;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.75rem;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: color 0.25s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--terra);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--terra);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--terra);
+            color: var(--white);
+            padding: 10px 28px;
+            text-decoration: none;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            transition: all 0.25s;
+            border: 1.5px solid var(--terra);
+        }
+
+        .nav-cta:hover {
+            background: var(--terra-dark);
+            border-color: var(--terra-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(173, 80, 54, 0.3);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 6px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--dark);
+            transition: all 0.3s;
+            border-radius: 1px;
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 72px;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.99);
+            border-bottom: 1px solid var(--border);
+            flex-direction: column;
+            z-index: 199;
+            padding: 8px 0;
+            backdrop-filter: blur(16px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+        }
+
+        .mobile-menu.open {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            padding: 16px 32px;
+            color: var(--dark);
+            text-decoration: none;
+            font-size: 0.82rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 500;
+            border-bottom: 1px solid var(--border);
+            transition: all 0.2s;
+        }
+
+        .mobile-menu a:hover,
+        .mobile-menu a.active {
+            color: var(--terra);
+            background: var(--terra-pale);
+        }
+
+        .mobile-menu .mobile-book {
+            margin: 12px 32px;
+            background: var(--terra);
+            color: var(--white);
+            text-align: center;
+            padding: 16px;
+            font-weight: 600;
+            border-bottom: none;
+            letter-spacing: 1.5px;
+        }
+
+        .hero {
+            margin-top: 72px;
+            height: 42vh;
+            min-height: 300px;
+            background: var(--blue);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            padding: 0 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 70% 40%, rgba(173, 80, 54, 0.15) 0%, transparent 60%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: linear-gradient(to top, var(--light), transparent);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-label {
+            font-size: 0.7rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.6rem, 5vw, 4.2rem);
+            font-weight: 500;
+            line-height: 1.08;
+            color: var(--white);
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .hero p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            margin-top: 18px;
+            max-width: 520px;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .hero-deco {
+            position: absolute;
+            right: 80px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1;
+            opacity: 0.06;
+            font-family: 'Playfair Display', serif;
+            font-size: 18rem;
+            color: var(--white);
+            line-height: 0.8;
+            pointer-events: none;
+        }
+
+        .filter-bar {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            padding: 0 80px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            height: 58px;
+            position: sticky;
+            top: 72px;
+            z-index: 50;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1.5px solid var(--border);
+            color: var(--muted);
+            padding: 8px 20px;
+            font-size: 0.72rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.25s;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-btn i {
+            font-size: 0.68rem;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--blue);
+            color: var(--blue);
+        }
+
+        .filter-btn.active {
+            border-color: var(--terra);
+            color: var(--terra);
+            background: var(--terra-pale);
+        }
+
+        .featured-room {
+            margin: 48px 80px 0;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            background: var(--white);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+        }
+
+        .featured-room:hover {
+            border-color: var(--terra);
+            box-shadow: 0 8px 40px rgba(173, 80, 54, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .featured-room:hover .featured-img img {
+            transform: scale(1.04);
+        }
+
+        .featured-img {
+            height: 440px;
+            overflow: hidden;
+        }
+
+        .featured-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .featured-content {
+            padding: 52px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .featured-label {
+            font-size: 0.65rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--terra);
+            margin-bottom: 18px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .featured-label i {
+            font-size: 0.75rem;
+        }
+
+        .featured-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            line-height: 1.15;
+            margin-bottom: 18px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .featured-content p {
+            color: var(--muted);
+            font-size: 0.9rem;
+            line-height: 1.85;
+            font-weight: 300;
+            margin-bottom: 24px;
+        }
+
+        .featured-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 28px;
+        }
+
+        .f-tag {
+            font-size: 0.68rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--blue);
+            border: 1px solid var(--border-blue);
+            padding: 6px 14px;
+            font-weight: 500;
+            background: var(--blue-pale);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .f-tag i {
+            font-size: 0.65rem;
+            opacity: 0.7;
+        }
+
+        .click-hint {
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--terra);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .click-hint i {
+            font-size: 0.68rem;
+        }
+
+        .rooms-section {
+            padding: 48px 80px 80px;
+        }
+
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 20px;
+        }
+
+        .room-card {
+            background: var(--white);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            display: block;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+        }
+
+        .room-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+            border-color: var(--terra);
+            z-index: 2;
+        }
+
+        .room-card:hover .room-img img {
+            transform: scale(1.05);
+        }
+
+        .room-card:hover .room-overlay {
+            opacity: 1;
+        }
+
+        .room-img {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .room-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .room-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: var(--terra);
+            color: var(--white);
+            font-size: 0.6rem;
+            padding: 5px 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .room-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(48, 92, 125, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .room-overlay span {
+            border: 1.5px solid var(--white);
+            color: var(--white);
+            padding: 12px 32px;
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+            background: rgba(0, 0, 0, 0.25);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .room-overlay span i {
+            font-size: 0.68rem;
+        }
+
+        .room-body {
+            padding: 22px 22px 18px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .room-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .room-body p {
+            color: var(--muted);
+            font-size: 0.8rem;
+            line-height: 1.65;
+            font-weight: 300;
+        }
+
+        .room-footer {
+            padding: 14px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--light);
+        }
+
+        .room-price .from {
+            font-size: 0.6rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .room-price .amount {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--terra);
+            line-height: 1.1;
+        }
+
+        .room-price .per {
+            font-size: 0.65rem;
+            color: var(--muted);
+        }
+
+        .view-details {
+            font-size: 0.7rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--blue);
+            font-weight: 600;
+            transition: color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .view-details:hover {
+            color: var(--terra);
+        }
+
+        .view-details i {
+            font-size: 0.62rem;
+            transition: transform 0.2s;
+        }
+
+        .room-card:hover .view-details i {
+            transform: translateX(3px);
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(51, 45, 43, 0.6);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            backdrop-filter: blur(6px);
+        }
+
+        .modal-backdrop.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal {
+            background: var(--white);
+            max-width: 920px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            border: 1px solid var(--border);
+            transform: translateY(24px);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.15);
+        }
+
+        .modal-backdrop.open .modal {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            z-index: 10;
+            background: var(--white);
+            border: 1px solid var(--border);
+            color: var(--dark);
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .modal-close:hover {
+            background: var(--terra);
+            color: var(--white);
+            border-color: var(--terra);
+        }
+
+        .modal-gallery {
+            position: relative;
+            height: 380px;
+            overflow: hidden;
+            background: var(--blue-pale);
+        }
+
+        .modal-gallery img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .modal-gallery img.active {
+            opacity: 1;
+        }
+
+        .gallery-prev,
+        .gallery-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 5;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--border);
+            color: var(--dark);
+            width: 42px;
+            height: 42px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery-prev {
+            left: 16px;
+        }
+
+        .gallery-next {
+            right: 16px;
+        }
+
+        .gallery-prev:hover,
+        .gallery-next:hover {
+            background: var(--terra);
+            color: var(--white);
+            border-color: var(--terra);
+        }
+
+        .gallery-dots {
+            position: absolute;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 7px;
+            z-index: 5;
+        }
+
+        .gallery-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.45);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .gallery-dot.active {
+            background: var(--terra);
+            width: 24px;
+            border-radius: 4px;
+            border-color: var(--terra);
+        }
+
+        .modal-content {
+            padding: 40px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 28px;
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .modal-badge {
+            background: var(--terra);
+            color: var(--white);
+            font-size: 0.62rem;
+            padding: 6px 16px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .modal-badge i {
+            font-size: 0.7rem;
+        }
+
+        .modal-price-row {
+            display: flex;
+            align-items: stretch;
+            gap: 0;
+            margin-bottom: 32px;
+            background: var(--blue-pale);
+            border: 1px solid var(--border-blue);
+            flex-wrap: wrap;
+        }
+
+        .modal-price-item {
+            text-align: center;
+            flex: 1;
+            padding: 18px 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-price-item .lbl {
+            font-size: 0.62rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 6px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .modal-price-item .lbl i {
+            font-size: 0.68rem;
+        }
+
+        .modal-price-item .val {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--terra);
+        }
+
+        .modal-price-item .sub {
+            font-size: 0.7rem;
+            color: var(--muted);
+            font-weight: 300;
+            margin-top: 2px;
+        }
+
+        .modal-price-divider {
+            width: 1px;
+            background: var(--border-blue);
+            flex-shrink: 0;
+        }
+
+        .modal-section-title {
+            font-size: 0.68rem;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            color: var(--blue);
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--terra);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal-section-title i {
+            font-size: 0.72rem;
+            color: var(--terra);
+        }
+
+        .room-details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 32px;
+        }
+
+        .detail-item {
+            background: var(--light);
+            padding: 16px 18px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: border-color 0.2s;
+        }
+
+        .detail-item:hover {
+            border-color: var(--border-blue);
+        }
+
+        .detail-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--blue-pale);
+            border: 1px solid var(--border-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--blue);
+            font-size: 0.82rem;
+        }
+
+        .detail-text .d-label {
+            font-size: 0.62rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .detail-text .d-val {
+            font-size: 0.88rem;
+            margin-top: 3px;
+            font-weight: 400;
+        }
+
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 32px;
+        }
+
+        .amenity-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            background: var(--light);
+            border: 1px solid var(--border);
+            font-size: 0.8rem;
+            color: var(--muted);
+            font-weight: 300;
+            transition: all 0.2s;
+        }
+
+        .amenity-item:hover {
+            border-color: var(--border-blue);
+            color: var(--dark);
+        }
+
+        .amenity-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--terra-pale);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--terra);
+            font-size: 0.65rem;
+        }
+
+        .modal-cta {
+            display: flex;
+            gap: 14px;
+            margin-top: 8px;
+        }
+
+        .btn-terra {
+            background: var(--terra);
+            color: var(--white);
+            padding: 16px 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            border: 1.5px solid var(--terra);
+            cursor: pointer;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-terra:hover {
+            background: var(--terra-dark);
+            border-color: var(--terra-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(173, 80, 54, 0.25);
+        }
+
+        .btn-terra i {
+            font-size: 0.72rem;
+        }
+
+        .btn-outline {
+            border: 1.5px solid var(--border);
+            color: var(--muted);
+            padding: 16px 32px;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: transparent;
+            transition: all 0.25s;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--dark);
+            color: var(--dark);
+        }
+
+        .btn-outline i {
+            font-size: 0.7rem;
+        }
+
+        footer {
+            background: var(--blue);
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 32px 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.78rem;
+        }
+
+        footer a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        footer a:hover {
+            color: var(--terra-light);
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                padding: 0 32px;
+            }
+
+            .hero-deco {
+                display: none;
+            }
+
+            .filter-bar {
+                padding: 0 32px;
+            }
+
+            .featured-room {
+                margin: 32px 32px 0;
+            }
+
+            .rooms-section {
+                padding: 32px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 0 20px;
+                height: 64px;
+            }
+
+            .nav-links,
+            .nav-cta {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .mobile-menu {
+                top: 64px;
+            }
+
+            .hero {
+                margin-top: 64px;
+                padding: 0 24px;
+                height: 36vh;
+                min-height: 240px;
+            }
+
+            .filter-bar {
+                top: 64px;
+                padding: 0 20px;
+                overflow-x: auto;
+            }
+
+            .featured-room {
+                grid-template-columns: 1fr;
+                margin: 24px 20px 0;
+            }
+
+            .featured-img {
+                height: 240px;
+            }
+
+            .featured-content {
+                padding: 28px 24px;
+            }
+
+            .rooms-section {
+                padding: 24px 20px 60px;
+            }
+
+            .rooms-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                padding: 24px 20px;
+            }
+
+            .room-details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .amenities-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .modal-gallery {
+                height: 240px;
+            }
+
+            .modal-header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .modal-price-row {
+                flex-direction: column;
+            }
+
+            .modal-price-divider {
+                width: 100%;
+                height: 1px;
+            }
+
+            footer {
+                padding: 24px 20px;
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a class="nav-logo" href="index.html">LAUTÉ</a>
+        <ul class="nav-links">
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="rooms.html" class="active">Rooms</a></li>
+            <li><a href="index.html#spaces">Gallery</a></li>
+            <li><a href="index.html#services">Service</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <a href="booking.html" class="nav-cta">Book Now</a>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="index.html#about">About</a>
+        <a href="rooms.html" class="active">Rooms</a>
+        <a href="index.html#spaces">Gallery</a>
+        <a href="index.html#services">Service</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="booking.html" class="mobile-book">Book Now</a>
+    </div>
+
+    <div class="hero">
+        <div class="hero-content">
+            <div class="hero-label">Accommodation</div>
+            <h1>Our <em>Rooms</em></h1>
+            <p>Each room is conceived as a quiet retreat — shaped by natural light, warm textures, and carefully
+                considered details. Composed, intentional, and quietly elegant.</p>
+        </div>
+        <div class="hero-deco">LAUTÉ</div>
+    </div>
+
+    <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterRooms('all', this)"><i class="fas fa-th-large"></i> All
+            Rooms</button>
+        <button class="filter-btn" onclick="filterRooms('deluxe', this)"><i class="fas fa-crown"></i> Deluxe</button>
+        <button class="filter-btn" onclick="filterRooms('superior', this)"><i class="fas fa-star"></i> Superior</button>
+        <button class="filter-btn" onclick="filterRooms('standard', this)"><i class="fas fa-tag"></i> Standard</button>
+    </div>
+
+    <div class="featured-room" data-type="deluxe" onclick="openModal('deluxe')">
+        <div class="featured-img">
+            <img src="https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2018/03/15/1456/Hyatt-Regency-Bali-P061-Standard-Twin-Room.jpg/Hyatt-Regency-Bali-P061-Standard-Twin-Room.4x3.jpg"
+                alt="Deluxe Double Room">
+        </div>
+        <div class="featured-content">
+            <div class="featured-label"><i class="fas fa-star"></i> Most Popular</div>
+            <h2>Deluxe Double Room</h2>
+            <p>Our most spacious room — a quiet retreat for rest and balance. Queen bed, private bathroom, A/C, fridge,
+                free coffee & toiletries. Blending contemporary comfort with subtle Balinese character.</p>
+            <div class="featured-tags">
+                <span class="f-tag"><i class="fas fa-bed"></i> Queen Bed</span>
+                <span class="f-tag"><i class="fas fa-snowflake"></i> A/C + Fan</span>
+                <span class="f-tag"><i class="fas fa-wifi"></i> Free WiFi</span>
+                <span class="f-tag"><i class="fas fa-box"></i> Fridge</span>
+                <span class="f-tag"><i class="fas fa-mug-hot"></i> Coffee</span>
+            </div>
+            <div class="click-hint">Click to view details <i class="fas fa-arrow-right"></i></div>
+        </div>
+    </div>
+
+    <div class="rooms-section">
+        <div class="rooms-grid">
+
+            <div class="room-card" data-type="deluxe" onclick="openModal('deluxe')">
+                <div class="room-img">
+                    <img src="https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2018/03/15/1456/Hyatt-Regency-Bali-P061-Standard-Twin-Room.jpg/Hyatt-Regency-Bali-P061-Standard-Twin-Room.4x3.jpg"
+                        alt="Deluxe Double">
+                    <span class="room-badge"><i class="fas fa-crown" style="margin-right:4px;font-size:0.55rem;"></i>
+                        Popular</span>
+                    <div class="room-overlay"><span><i class="fas fa-expand"></i> View Details</span></div>
+                </div>
+                <div class="room-body">
+                    <h3>Deluxe Double</h3>
+                    <p>Queen bed, wardrobe, fridge, water kettle, free coffee &amp; toiletries, WiFi.</p>
+                </div>
+                <div class="room-footer">
+                    <div class="room-price">
+                        <div class="from">From</div>
+                        <div class="amount">IDR 450K</div>
+                        <div class="per">per night</div>
+                    </div>
+                    <div class="view-details">Details <i class="fas fa-arrow-right"></i></div>
+                </div>
+            </div>
+
+            <div class="room-card" data-type="deluxe" onclick="openModal('deluxe-twin')">
+                <div class="room-img">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0d/40/9f/7b/deluxe-pool-view-twin.jpg?w=700&h=-1&s=1"
+                        alt="Deluxe Twin">
+                    <span class="room-badge">Deluxe</span>
+                    <div class="room-overlay"><span><i class="fas fa-expand"></i> View Details</span></div>
+                </div>
+                <div class="room-body">
+                    <h3>Deluxe Twin</h3>
+                    <p>Two single beds, wardrobe, fridge, free coffee &amp; toiletries, WiFi.</p>
+                </div>
+                <div class="room-footer">
+                    <div class="room-price">
+                        <div class="from">From</div>
+                        <div class="amount">IDR 550K</div>
+                        <div class="per">per night</div>
+                    </div>
+                    <div class="view-details">Details <i class="fas fa-arrow-right"></i></div>
+                </div>
+            </div>
+
+            <div class="room-card" data-type="superior" onclick="openModal('superior-double')">
+                <div class="room-img">
+                    <img src="https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2022/01/12/2053/DPSAZ-P0571-King-Garden-Villa-Overview.jpg/DPSAZ-P0571-King-Garden-Villa-Overview.16x9.jpg"
+                        alt="Superior Double">
+                    <span class="room-badge">Superior</span>
+                    <div class="room-overlay"><span><i class="fas fa-expand"></i> View Details</span></div>
+                </div>
+                <div class="room-body">
+                    <h3>Superior Double</h3>
+                    <p>Double bed (1.5m), large window, A/C, fan, desk, water kettle, free coffee.</p>
+                </div>
+                <div class="room-footer">
+                    <div class="room-price">
+                        <div class="from">From</div>
+                        <div class="amount">IDR 400K</div>
+                        <div class="per">per night</div>
+                    </div>
+                    <div class="view-details">Details <i class="fas fa-arrow-right"></i></div>
+                </div>
+            </div>
+
+            <div class="room-card" data-type="standard" onclick="openModal('standard')">
+                <div class="room-img">
+                    <img src="https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2019/07/10/1536/Hyatt-Regency-Bali-P177-Standard-King-Guestroom.jpg/Hyatt-Regency-Bali-P177-Standard-King-Guestroom.16x9.jpg?imwidth=1920"
+                        alt="Standard Room">
+                    <span class="room-badge"><i class="fas fa-tag" style="margin-right:4px;font-size:0.5rem;"></i>
+                        Budget</span>
+                    <div class="room-overlay"><span><i class="fas fa-expand"></i> View Details</span></div>
+                </div>
+                <div class="room-body">
+                    <h3>Standard Room</h3>
+                    <p>Compact double bed, private bathroom, A/C, fan, free toiletries, WiFi.</p>
+                </div>
+                <div class="room-footer">
+                    <div class="room-price">
+                        <div class="from">From</div>
+                        <div class="amount">IDR 295K</div>
+                        <div class="per">per night</div>
+                    </div>
+                    <div class="view-details">Details <i class="fas fa-arrow-right"></i></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <span><i class="far fa-copyright"></i> 2024 LAUTÉ Hotel & Resort · Sanur, Bali, Indonesia</span>
+        <span><a href="tel:+62812345678"><i class="fas fa-phone" style="margin-right:4px;font-size:0.7rem;"></i> +62
+                812-345-678</a> · <a href="index.html"><i class="fas fa-home"
+                    style="margin-right:4px;font-size:0.7rem;"></i> Back to Home</a></span>
+    </footer>
+
+    <!-- MODAL -->
+    <div class="modal-backdrop" id="modal-backdrop" onclick="handleBackdropClick(event)">
+        <div class="modal" id="modal">
+            <button class="modal-close" onclick="closeModal()"><i class="fas fa-xmark"></i></button>
+            <div class="modal-gallery" id="modal-gallery">
+                <button class="gallery-prev" onclick="galleryPrev(event)"><i class="fas fa-chevron-left"></i></button>
+                <button class="gallery-next" onclick="galleryNext(event)"><i class="fas fa-chevron-right"></i></button>
+                <div class="gallery-dots" id="gallery-dots"></div>
+            </div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title" id="modal-title"></div>
+                    <div class="modal-badge" id="modal-badge"></div>
+                </div>
+                <div class="modal-price-row" id="modal-price-row"></div>
+                <div class="modal-section-title"><i class="fas fa-circle-info"></i> Room Details</div>
+                <div class="room-details-grid" id="modal-details"></div>
+                <div class="modal-section-title"><i class="fas fa-list-check"></i> Amenities</div>
+                <div class="amenities-grid" id="modal-amenities"></div>
+                <div class="modal-cta">
+                    <a href="#" id="modal-book-btn" class="btn-terra"><i class="fas fa-calendar-check"></i> Book This
+                        Room</a>
+                    <button class="btn-outline" onclick="closeModal()"><i class="fas fa-xmark"></i> Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const rooms = {
+            'deluxe': {
+                title: 'Deluxe Double', badge: '<i class="fas fa-star"></i> Most Popular',
+                images: [
+                    'https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2018/03/15/1456/Hyatt-Regency-Bali-P061-Standard-Twin-Room.jpg/Hyatt-Regency-Bali-P061-Standard-Twin-Room.4x3.jpg',
+                    'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0d/40/9f/7b/deluxe-pool-view-twin.jpg?w=700&h=-1&s=1',
+                    'https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2022/01/12/2053/DPSAZ-P0571-King-Garden-Villa-Overview.jpg/DPSAZ-P0571-King-Garden-Villa-Overview.16x9.jpg',
+                    'https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2019/07/10/1536/Hyatt-Regency-Bali-P177-Standard-King-Guestroom.jpg/Hyatt-Regency-Bali-P177-Standard-King-Guestroom.16x9.jpg?imwidth=1920'
+                ],
+                price: { perNight: 'IDR 450K', weekly: 'IDR 2.7M', sub: '~$29 USD' },
+                details: [
+                    { icon: 'fa-bed', label: 'Bed Type', val: 'Queen Bed (1.60m)' },
+                    { icon: 'fa-ruler-combined', label: 'Room Size', val: 'Large ~22 m²' },
+                    { icon: 'fa-users', label: 'Max Guests', val: '2 Guests' },
+                    { icon: 'fa-building', label: 'Floor', val: '2nd – 5th Floor' },
+                    { icon: 'fa-mountain-sun', label: 'View', val: 'Garden or Pool' },
+                    { icon: 'fa-shower', label: 'Bathroom', val: 'Private en-suite' }
+                ],
+                amenities: [
+                    { icon: 'fa-snowflake', name: 'Air Conditioning' },
+                    { icon: 'fa-fan', name: 'Ceiling Fan' },
+                    { icon: 'fa-wifi', name: 'Free WiFi' },
+                    { icon: 'fa-shower', name: 'Private Bathroom' },
+                    { icon: 'fa-temperature-high', name: 'Hot Shower' },
+                    { icon: 'fa-door-closed', name: 'Wardrobe' },
+                    { icon: 'fa-pen', name: 'Writing Desk' },
+                    { icon: 'fa-box', name: 'Refrigerator' },
+                    { icon: 'fa-mug-hot', name: 'Water Kettle' },
+                    { icon: 'fa-mug-saucer', name: 'Free Coffee' },
+                    { icon: 'fa-pump-soap', name: 'Free Toiletries' },
+                    { icon: 'fa-wind', name: 'Hairdryer' },
+                    { icon: 'fa-lock', name: 'Safety Box' },
+                    { icon: 'fa-phone', name: 'Telephone' },
+                    { icon: 'fa-bath', name: 'Towels & Linen' },
+                    { icon: 'fa-broom', name: 'Daily Housekeeping' }
+                ]
+            },
+            'deluxe-twin': {
+                title: 'Deluxe Twin', badge: 'Deluxe',
+                images: [
+                    'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0d/40/9f/7b/deluxe-pool-view-twin.jpg?w=700&h=-1&s=1',
+                    'https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2018/03/15/1456/Hyatt-Regency-Bali-P061-Standard-Twin-Room.jpg/Hyatt-Regency-Bali-P061-Standard-Twin-Room.4x3.jpg',
+                    'https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2022/01/12/2053/DPSAZ-P0571-King-Garden-Villa-Overview.jpg/DPSAZ-P0571-King-Garden-Villa-Overview.16x9.jpg'
+                ],
+                price: { perNight: 'IDR 550K', weekly: 'IDR 3.3M', sub: '~$35 USD' },
+                details: [
+                    { icon: 'fa-bed', label: 'Bed Type', val: '2× Single Beds (1.0m)' },
+                    { icon: 'fa-ruler-combined', label: 'Room Size', val: 'Large ~24 m²' },
+                    { icon: 'fa-users', label: 'Max Guests', val: '2 Guests' },
+                    { icon: 'fa-building', label: 'Floor', val: '2nd – 5th Floor' },
+                    { icon: 'fa-mountain-sun', label: 'View', val: 'Pool View' },
+                    { icon: 'fa-shower', label: 'Bathroom', val: 'Private en-suite' }
+                ],
+                amenities: [
+                    { icon: 'fa-snowflake', name: 'Air Conditioning' },
+                    { icon: 'fa-fan', name: 'Ceiling Fan' },
+                    { icon: 'fa-wifi', name: 'Free WiFi' },
+                    { icon: 'fa-shower', name: 'Private Bathroom' },
+                    { icon: 'fa-temperature-high', name: 'Hot Shower' },
+                    { icon: 'fa-door-closed', name: 'Wardrobe' },
+                    { icon: 'fa-pen', name: 'Writing Desk' },
+                    { icon: 'fa-box', name: 'Refrigerator' },
+                    { icon: 'fa-mug-hot', name: 'Water Kettle' },
+                    { icon: 'fa-mug-saucer', name: 'Free Coffee' },
+                    { icon: 'fa-pump-soap', name: 'Free Toiletries' },
+                    { icon: 'fa-wind', name: 'Hairdryer' },
+                    { icon: 'fa-phone', name: 'Telephone' },
+                    { icon: 'fa-bath', name: 'Towels & Linen' },
+                    { icon: 'fa-broom', name: 'Daily Housekeeping' }
+                ]
+            },
+            'superior-double': {
+                title: 'Superior Double', badge: 'Superior',
+                images: [
+                    'https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2022/01/12/2053/DPSAZ-P0571-King-Garden-Villa-Overview.jpg/DPSAZ-P0571-King-Garden-Villa-Overview.16x9.jpg',
+                    'https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2018/03/15/1456/Hyatt-Regency-Bali-P061-Standard-Twin-Room.jpg/Hyatt-Regency-Bali-P061-Standard-Twin-Room.4x3.jpg',
+                    'https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2019/07/10/1536/Hyatt-Regency-Bali-P177-Standard-King-Guestroom.jpg/Hyatt-Regency-Bali-P177-Standard-King-Guestroom.16x9.jpg?imwidth=1920'
+                ],
+                price: { perNight: 'IDR 400K', weekly: 'IDR 2.4M', sub: '~$26 USD' },
+                details: [
+                    { icon: 'fa-bed', label: 'Bed Type', val: 'Double Bed (1.5m)' },
+                    { icon: 'fa-ruler-combined', label: 'Room Size', val: 'Medium ~18 m²' },
+                    { icon: 'fa-users', label: 'Max Guests', val: '2 Guests' },
+                    { icon: 'fa-building', label: 'Floor', val: '2nd – 5th Floor' },
+                    { icon: 'fa-mountain-sun', label: 'View', val: 'Garden' },
+                    { icon: 'fa-shower', label: 'Bathroom', val: 'Private en-suite' }
+                ],
+                amenities: [
+                    { icon: 'fa-snowflake', name: 'Air Conditioning' },
+                    { icon: 'fa-fan', name: 'Ceiling Fan' },
+                    { icon: 'fa-wifi', name: 'Free WiFi' },
+                    { icon: 'fa-shower', name: 'Private Bathroom' },
+                    { icon: 'fa-temperature-high', name: 'Hot Shower' },
+                    { icon: 'fa-pen', name: 'Writing Desk' },
+                    { icon: 'fa-mug-hot', name: 'Water Kettle' },
+                    { icon: 'fa-mug-saucer', name: 'Free Coffee' },
+                    { icon: 'fa-pump-soap', name: 'Free Toiletries' },
+                    { icon: 'fa-wind', name: 'Hairdryer' },
+                    { icon: 'fa-phone', name: 'Telephone' },
+                    { icon: 'fa-bath', name: 'Towels & Linen' },
+                    { icon: 'fa-window-maximize', name: 'Large Window' },
+                    { icon: 'fa-broom', name: 'Daily Housekeeping' }
+                ]
+            },
+            'standard': {
+                title: 'Standard Room', badge: '<i class="fas fa-tag"></i> Budget',
+                images: [
+                    'https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2019/07/10/1536/Hyatt-Regency-Bali-P177-Standard-King-Guestroom.jpg/Hyatt-Regency-Bali-P177-Standard-King-Guestroom.16x9.jpg?imwidth=1920',
+                    'https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2018/03/15/1456/Hyatt-Regency-Bali-P061-Standard-Twin-Room.jpg/Hyatt-Regency-Bali-P061-Standard-Twin-Room.4x3.jpg',
+                    'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0d/40/9f/7b/deluxe-pool-view-twin.jpg?w=700&h=-1&s=1'
+                ],
+                price: { perNight: 'IDR 295K', weekly: 'IDR 1.77M', sub: '~$19 USD' },
+                details: [
+                    { icon: 'fa-bed', label: 'Bed Type', val: 'Double Bed (1.40m)' },
+                    { icon: 'fa-ruler-combined', label: 'Room Size', val: 'Compact ~14 m²' },
+                    { icon: 'fa-users', label: 'Max Guests', val: '2 Guests' },
+                    { icon: 'fa-building', label: 'Floor', val: '2nd – 4th Floor' },
+                    { icon: 'fa-window-maximize', label: 'View', val: 'Window included' },
+                    { icon: 'fa-shower', label: 'Bathroom', val: 'Private en-suite' }
+                ],
+                amenities: [
+                    { icon: 'fa-snowflake', name: 'Air Conditioning' },
+                    { icon: 'fa-fan', name: 'Ceiling Fan' },
+                    { icon: 'fa-wifi', name: 'Free WiFi' },
+                    { icon: 'fa-shower', name: 'Private Bathroom' },
+                    { icon: 'fa-temperature-high', name: 'Hot Shower' },
+                    { icon: 'fa-pump-soap', name: 'Free Toiletries' },
+                    { icon: 'fa-wind', name: 'Hairdryer' },
+                    { icon: 'fa-phone', name: 'Telephone' },
+                    { icon: 'fa-bath', name: 'Towels & Linen' },
+                    { icon: 'fa-window-maximize', name: 'Window' },
+                    { icon: 'fa-suitcase-rolling', name: 'Luggage Storage' },
+                    { icon: 'fa-broom', name: 'Daily Housekeeping' }
+                ]
+            }
+        };
+
+        let currentGalleryIndex = 0;
+        let currentImages = [];
+
+        function openModal(roomId) {
+            const room = rooms[roomId];
+            if (!room) return;
+            currentImages = room.images;
+            currentGalleryIndex = 0;
+            buildGallery();
+            document.getElementById('modal-title').textContent = room.title;
+            document.getElementById('modal-book-btn').href = 'booking.html?room=' + roomId;
+            document.getElementById('modal-badge').innerHTML = room.badge;
+            document.getElementById('modal-price-row').innerHTML = `
+    <div class="modal-price-item"><div class="lbl"><i class="fas fa-moon"></i> Per Night</div><div class="val">${room.price.perNight}</div><div class="sub">${room.price.sub}</div></div>
+    <div class="modal-price-divider"></div>
+    <div class="modal-price-item"><div class="lbl"><i class="fas fa-calendar-week"></i> Per Week</div><div class="val">${room.price.weekly}</div><div class="sub">7 nights</div></div>
+    <div class="modal-price-divider"></div>
+    <div class="modal-price-item"><div class="lbl"><i class="fas fa-clock"></i> Check-in</div><div class="val" style="font-size:1.1rem;">14:00</div><div class="sub">Check-out 12:00</div></div>
+    <div class="modal-price-divider"></div>
+    <div class="modal-price-item"><div class="lbl"><i class="fas fa-rotate-left"></i> Cancellation</div><div class="val" style="font-size:1rem;color:var(--dark);">Flexible</div><div class="sub">See booking terms</div></div>
+  `;
+            document.getElementById('modal-details').innerHTML = room.details.map(d =>
+                `<div class="detail-item"><div class="detail-icon"><i class="fas ${d.icon}"></i></div><div class="detail-text"><div class="d-label">${d.label}</div><div class="d-val">${d.val}</div></div></div>`
+            ).join('');
+            document.getElementById('modal-amenities').innerHTML = room.amenities.map(a =>
+                `<div class="amenity-item"><div class="amenity-icon"><i class="fas ${a.icon}"></i></div>${a.name}</div>`
+            ).join('');
+            document.getElementById('modal-backdrop').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function buildGallery() {
+            const gallery = document.getElementById('modal-gallery');
+            gallery.querySelectorAll('img').forEach(i => i.remove());
+            currentImages.forEach((src, i) => {
+                const img = document.createElement('img');
+                img.src = src; img.alt = 'Room photo';
+                if (i === 0) img.classList.add('active');
+                gallery.insertBefore(img, gallery.querySelector('.gallery-prev'));
+            });
+            document.getElementById('gallery-dots').innerHTML = currentImages.map((_, i) =>
+                `<div class="gallery-dot ${i === 0 ? 'active' : ''}" onclick="goToSlide(${i})"></div>`
+            ).join('');
+        }
+
+        function goToSlide(index) {
+            const imgs = document.querySelectorAll('#modal-gallery img');
+            const dots = document.querySelectorAll('.gallery-dot');
+            imgs[currentGalleryIndex].classList.remove('active');
+            dots[currentGalleryIndex].classList.remove('active');
+            currentGalleryIndex = index;
+            imgs[currentGalleryIndex].classList.add('active');
+            dots[currentGalleryIndex].classList.add('active');
+        }
+
+        function galleryPrev(e) { e.stopPropagation(); goToSlide((currentGalleryIndex - 1 + currentImages.length) % currentImages.length); }
+        function galleryNext(e) { e.stopPropagation(); goToSlide((currentGalleryIndex + 1) % currentImages.length); }
+        function closeModal() { document.getElementById('modal-backdrop').classList.remove('open'); document.body.style.overflow = ''; }
+        function handleBackdropClick(e) { if (e.target === document.getElementById('modal-backdrop')) closeModal(); }
+        function toggleMenu() {
+            document.getElementById('hamburger').classList.toggle('open');
+            document.getElementById('mobile-menu').classList.toggle('open');
+            document.body.style.overflow = document.getElementById('mobile-menu').classList.contains('open') ? 'hidden' : '';
+        }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+        function filterRooms(type, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.room-card').forEach(card => {
+                card.style.display = (type === 'all' || card.dataset.type === type) ? 'block' : 'none';
+            });
+            const featured = document.querySelector('.featured-room');
+            featured.style.display = (type === 'all' || featured.dataset.type === type) ? 'grid' : 'none';
+        }
+    </script>
+</body>
+
+</html>

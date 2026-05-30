@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Room — LAUTÉ Hotel & Resort</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --blue: #305c7d;
+            --blue-mid: #3a6d93;
+            --blue-light: #e8eef4;
+            --blue-pale: #f2f5f9;
+            --terra: #AD5036;
+            --terra-light: #c2613f;
+            --terra-dark: #8f422d;
+            --terra-pale: #fdf0ec;
+            --dark: #332D2B;
+            --white: #FFFFFF;
+            --light: #FAF9F7;
+            --muted: rgba(51, 45, 43, 0.55);
+            --border: rgba(51, 45, 43, 0.1);
+            --border-blue: rgba(48, 92, 125, 0.15);
+            --error: #d64545;
+            --error-bg: #fef2f2;
+            --success: #2d8a4e;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background: var(--terra);
+            color: var(--white);
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 56px;
+            height: 72px;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 1px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.55rem;
+            color: var(--dark);
+            text-decoration: none;
+            letter-spacing: 3px;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.75rem;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: color 0.25s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--terra);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--terra);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-back {
+            color: var(--blue);
+            font-size: 0.75rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            padding: 10px 24px;
+            border: 1.5px solid var(--blue);
+            transition: all 0.25s;
+        }
+
+        .nav-back:hover {
+            background: var(--blue);
+            color: var(--white);
+            border-color: var(--blue);
+        }
+
+        /* ── PROGRESS ── */
+        .progress-bar {
+            margin-top: 72px;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            padding: 0 56px;
+            display: flex;
+            align-items: center;
+            height: 68px;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.72rem;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .step.active {
+            color: var(--terra);
+        }
+
+        .step.done {
+            color: var(--blue);
+        }
+
+        .step-num {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1.5px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.72rem;
+            flex-shrink: 0;
+            transition: all 0.35s;
+            font-weight: 600;
+        }
+
+        .step.active .step-num {
+            border-color: var(--terra);
+            background: var(--terra);
+            color: var(--white);
+        }
+
+        .step.done .step-num {
+            border-color: var(--blue);
+            background: var(--blue);
+            color: var(--white);
+        }
+
+        .step-divider {
+            width: 48px;
+            height: 1.5px;
+            background: var(--border);
+            margin: 0 24px;
+        }
+
+        .step-divider.active {
+            background: var(--terra);
+        }
+
+        /* ── LAYOUT ── */
+        .booking-layout {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 48px 56px;
+            display: grid;
+            grid-template-columns: 1fr 500px;
+            gap: 36px;
+            align-items: start;
+        }
+
+        /* ── STEP PANELS ── */
+        .step-panel {
+            display: none;
+        }
+
+        .step-panel.active {
+            display: block;
+            animation: fadeIn 0.35s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .panel-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 8px;
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        .panel-subtitle {
+            color: var(--muted);
+            font-size: 0.92rem;
+            margin-bottom: 36px;
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        /* ── ERROR ── */
+        .err-banner {
+            display: none;
+            background: var(--error-bg);
+            border: 1px solid rgba(214, 69, 69, 0.2);
+            border-left: 3px solid var(--error);
+            color: var(--error);
+            padding: 14px 18px;
+            font-size: 0.82rem;
+            margin-bottom: 24px;
+            align-items: center;
+            gap: 10px;
+            font-weight: 400;
+        }
+
+        .err-banner.show {
+            display: flex;
+        }
+
+        .err-banner::before {
+            content: '⚠';
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        /* ── FORM FIELDS ── */
+        .date-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .field-group label {
+            font-size: 0.68rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--blue);
+            font-weight: 600;
+        }
+
+        .field-group input,
+        .field-group select {
+            background: var(--white);
+            border: 1.5px solid var(--border);
+            color: var(--dark);
+            padding: 14px 16px;
+            font-size: 0.9rem;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            outline: none;
+            transition: border-color 0.25s, box-shadow 0.25s;
+            width: 100%;
+            appearance: none;
+        }
+
+        .field-group input:focus,
+        .field-group select:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(48, 92, 125, 0.08);
+        }
+
+        .field-group input.invalid {
+            border-color: var(--error);
+            box-shadow: 0 0 0 3px rgba(214, 69, 69, 0.08);
+        }
+
+        .field-group input[type="date"]::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            opacity: 0.6;
+        }
+
+        .field-group select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23332D2B' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            padding-right: 40px;
+        }
+
+        .field-group textarea {
+            background: var(--white);
+            border: 1.5px solid var(--border);
+            color: var(--dark);
+            padding: 14px 16px;
+            font-size: 0.9rem;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            outline: none;
+            resize: vertical;
+            min-height: 100px;
+            width: 100%;
+            transition: border-color 0.25s, box-shadow 0.25s;
+        }
+
+        .field-group textarea:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(48, 92, 125, 0.08);
+        }
+
+        .field-group textarea::placeholder,
+        .field-group input::placeholder {
+            color: rgba(51, 45, 43, 0.35);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .form-grid.full {
+            grid-template-columns: 1fr;
+        }
+
+        /* ── ROOM SELECTION ── */
+        .rooms-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .room-option {
+            background: var(--white);
+            border: 1.5px solid var(--border);
+            display: flex;
+            gap: 0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            overflow: hidden;
+        }
+
+        .room-option:hover {
+            border-color: var(--blue);
+            box-shadow: 0 4px 20px rgba(48, 92, 125, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .room-option.selected {
+            border-color: var(--terra);
+            box-shadow: 0 4px 24px rgba(173, 80, 54, 0.1);
+        }
+
+        /* ── LANDSCAPE IMAGE CONTAINERS ── */
+        .room-option-img-wrap {
+            width: 240px;
+            min-height: 100%;
+            flex-shrink: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .room-option-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .room-option:hover .room-option-img-wrap img {
+            transform: scale(1.04);
+        }
+
+        .room-option-content {
+            padding: 20px 22px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .room-option-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+
+        .room-option-header h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .room-option-price {
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .room-option-price .amt {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--terra);
+            font-weight: 500;
+        }
+
+        .room-option-price .per {
+            font-size: 0.65rem;
+            color: var(--muted);
+            font-weight: 400;
+        }
+
+        .room-option p {
+            color: var(--muted);
+            font-size: 0.8rem;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .room-check {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 1.5px solid var(--border);
+            flex-shrink: 0;
+            align-self: center;
+            margin: 0 18px;
+            transition: all 0.25s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .room-option.selected .room-check {
+            border-color: var(--terra);
+            background: var(--terra);
+        }
+
+        .room-option.selected .room-check::after {
+            content: '✓';
+            font-size: 0.7rem;
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        /* ── PAYMENT ── */
+        .payment-methods {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .pay-method {
+            flex: 1;
+            border: 1.5px solid var(--border);
+            padding: 20px 16px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.25s;
+            background: var(--white);
+        }
+
+        .pay-method:hover {
+            border-color: var(--blue);
+            background: var(--blue-pale);
+        }
+
+        .pay-method.selected {
+            border-color: var(--terra);
+            background: var(--terra-pale);
+        }
+
+        .pay-method .pay-icon {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .pay-method span {
+            font-size: 0.7rem;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--muted);
+            display: block;
+            font-weight: 500;
+        }
+
+        .pay-method.selected span {
+            color: var(--terra);
+        }
+
+        .pay-panel {
+            display: none;
+            animation: fadeIn 0.25s ease;
+            margin-bottom: 8px;
+        }
+
+        .pay-panel.show {
+            display: block;
+        }
+
+        .card-fields {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .card-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 14px;
+        }
+
+        .pay-info-box {
+            background: var(--blue-pale);
+            border: 1px solid var(--border-blue);
+            border-left: 3px solid var(--blue);
+            padding: 24px 26px;
+        }
+
+        .pay-info-box h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            margin-bottom: 14px;
+            color: var(--blue);
+            font-weight: 500;
+        }
+
+        .pay-info-box p {
+            color: var(--muted);
+            font-size: 0.85rem;
+            line-height: 1.9;
+            font-weight: 300;
+        }
+
+        .pay-info-box strong {
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        /* ── SUMMARY SIDEBAR ── */
+        .summary-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            position: sticky;
+            top: 96px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+        }
+
+        .summary-header {
+            padding: 24px 24px 20px;
+            border-bottom: 1px solid var(--border);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--dark);
+            font-weight: 500;
+            background: var(--blue-pale);
+        }
+
+        .summary-body {
+            padding: 24px;
+        }
+
+        /* ── SUMMARY LANDSCAPE IMAGE ── */
+        .summary-room {
+            margin-bottom: 24px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .summary-room-img-wrap {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            border-radius: 0;
+            margin-bottom: 14px;
+        }
+
+        .summary-room-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .summary-room-info h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .summary-room-info p {
+            font-size: 0.78rem;
+            color: var(--muted);
+            font-weight: 300;
+        }
+
+        .summary-dates {
+            margin-bottom: 24px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .summary-date-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .summary-date-row .lbl {
+            font-size: 0.7rem;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .summary-date-row .val {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .price-row .lbl {
+            color: var(--muted);
+            font-size: 0.85rem;
+            font-weight: 300;
+        }
+
+        .price-row .val {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .price-row.total {
+            border-top: 2px solid var(--border);
+            padding-top: 16px;
+            margin-top: 8px;
+        }
+
+        .price-row.total .lbl {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+
+        .price-row.total .val {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--terra);
+            font-weight: 500;
+        }
+
+        /* ── BUTTONS ── */
+        .btn-row {
+            display: flex;
+            gap: 14px;
+            margin-top: 40px;
+        }
+
+        .btn-terra {
+            background: var(--terra);
+            color: var(--white);
+            padding: 16px 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            border: 1.5px solid var(--terra);
+            cursor: pointer;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-terra:hover {
+            background: var(--terra-dark);
+            border-color: var(--terra-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(173, 80, 54, 0.25);
+        }
+
+        .btn-terra:disabled {
+            background: rgba(173, 80, 54, 0.4);
+            cursor: not-allowed;
+            color: rgba(255, 255, 255, 0.6);
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            border: 1.5px solid var(--border);
+            color: var(--muted);
+            padding: 16px 28px;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: all 0.25s;
+            font-weight: 500;
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--dark);
+            color: var(--dark);
+            background: var(--white);
+        }
+
+        /* ── SPINNER ── */
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .spinner {
+            width: 14px;
+            height: 14px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: var(--white);
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            display: none;
+        }
+
+        .btn-terra.loading .spinner {
+            display: block;
+        }
+
+        .btn-terra.loading .btn-text {
+            opacity: 0.7;
+        }
+
+        /* ── SUCCESS ── */
+        .success-screen {
+            text-align: center;
+            padding: 72px 40px;
+        }
+
+        .success-icon {
+            font-size: 3.5rem;
+            margin-bottom: 24px;
+        }
+
+        .success-screen h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            margin-bottom: 14px;
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        .success-screen p {
+            color: var(--muted);
+            font-size: 0.95rem;
+            max-width: 440px;
+            margin: 0 auto 32px;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .booking-ref {
+            background: var(--blue-pale);
+            border: 1px solid var(--border-blue);
+            border-left: 3px solid var(--blue);
+            padding: 24px;
+            margin-bottom: 36px;
+            display: inline-block;
+        }
+
+        .booking-ref .ref-label {
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .booking-ref .ref-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--blue);
+            font-weight: 500;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--blue);
+            border-top: 1px solid var(--border);
+            padding: 32px 56px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.78rem;
+            margin-top: 60px;
+        }
+
+        footer a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        footer a:hover {
+            color: var(--terra-light);
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 1024px) {
+            .booking-layout {
+                grid-template-columns: 1fr;
+                padding: 32px 24px;
+            }
+
+            .summary-card {
+                position: static;
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 0 20px;
+                height: 64px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .progress-bar {
+                margin-top: 64px;
+                padding: 0 20px;
+                overflow-x: auto;
+                height: 60px;
+            }
+
+            .step span {
+                display: none;
+            }
+
+            .step-divider {
+                width: 24px;
+                margin: 0 12px;
+            }
+
+            .date-row {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .date-row .field-group:last-child {
+                grid-column: 1 / -1;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card-row {
+                grid-template-columns: 1fr;
+            }
+
+            /* Room option stacks vertically on mobile */
+            .room-option {
+                flex-direction: column;
+            }
+
+            .room-option-img-wrap {
+                width: 100%;
+                aspect-ratio: 16 / 9;
+                min-height: auto;
+            }
+
+            .room-option-header {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .room-option-price {
+                text-align: left;
+            }
+
+            .room-check {
+                margin: 0 18px 18px;
+                align-self: flex-end;
+            }
+
+            .payment-methods {
+                flex-direction: column;
+            }
+
+            footer {
+                padding: 24px 20px;
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+            }
+
+            .success-screen {
+                padding: 48px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a class="nav-logo" href="index.html">LAUTÉ</a>
+        <ul class="nav-links">
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="rooms.html">Rooms</a></li>
+            <li><a href="index.html#services">Service</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <a href="rooms.html" class="nav-back">← Back to Rooms</a>
+    </nav>
+
+    <div class="progress-bar">
+        <div class="step active" id="prog-1">
+            <div class="step-num">1</div><span>Dates &amp; Room</span>
+        </div>
+        <div class="step-divider" id="div-1"></div>
+        <div class="step" id="prog-2">
+            <div class="step-num">2</div><span>Guest Details</span>
+        </div>
+        <div class="step-divider" id="div-2"></div>
+        <div class="step" id="prog-3">
+            <div class="step-num">3</div><span>Payment</span>
+        </div>
+        <div class="step-divider" id="div-3"></div>
+        <div class="step" id="prog-4">
+            <div class="step-num">4</div><span>Confirmation</span>
+        </div>
+    </div>
+
+    <div class="booking-layout">
+
+        <!-- SIDEBAR SUMMARY -->
+        <div class="summary-card">
+            <div class="summary-header">Booking Summary</div>
+            <div class="summary-body">
+                <div class="summary-room">
+                    <div class="summary-room-img-wrap">
+                        <img src="https://picsum.photos/seed/deluxe-double-bali/800/450.jpg" alt="" id="sum-img">
+                    </div>
+                    <div class="summary-room-info">
+                        <h4 id="sum-room">Deluxe Double</h4>
+                        <p>LAUTÉ Hotel & Resort, Sanur, Bali</p>
+                    </div>
+                </div>
+                <div class="summary-dates">
+                    <div class="summary-date-row"><span class="lbl">Check-in</span><span class="val"
+                            id="sum-checkin">—</span></div>
+                    <div class="summary-date-row"><span class="lbl">Check-out</span><span class="val"
+                            id="sum-checkout">—</span></div>
+                    <div class="summary-date-row"><span class="lbl">Nights</span><span class="val"
+                            id="sum-nights">—</span></div>
+                    <div class="summary-date-row"><span class="lbl">Guests</span><span class="val"
+                            id="sum-guests">2</span></div>
+                </div>
+                <div class="summary-pricing">
+                    <div class="price-row"><span class="lbl" id="sum-rate-label">IDR 450K × — nights</span><span
+                            class="val" id="sum-subtotal">—</span></div>
+                    <div class="price-row"><span class="lbl">Taxes &amp; fees (11%)</span><span class="val"
+                            id="sum-tax">—</span></div>
+                    <div class="price-row total"><span class="lbl">Total</span><span class="val" id="sum-total">—</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="booking-main">
+
+            <!-- STEP 1 -->
+            <div class="step-panel active" id="panel-1">
+                <div class="panel-title">Select Dates &amp; Room</div>
+                <div class="panel-subtitle">Choose your check-in, check-out dates and preferred room type for your stay
+                    in Sanur, Bali.</div>
+                <div class="err-banner" id="err-1">Please select valid check-in and check-out dates, and choose a room.
+                </div>
+
+                <div class="date-row">
+                    <div class="field-group"><label>Check-in Date</label><input type="date" id="checkin"
+                            onchange="onDateChange()"></div>
+                    <div class="field-group"><label>Check-out Date</label><input type="date" id="checkout"
+                            onchange="onDateChange()"></div>
+                    <div class="field-group">
+                        <label>Guests</label>
+                        <select id="guests" onchange="updateSummary()">
+                            <option>1 Guest</option>
+                            <option selected>2 Guests</option>
+                            <option>3 Guests</option>
+                            <option>5 Guests</option>
+                            <option>6 Guests</option>
+                            <option>7 Guests</option>
+                            <option>8 Guests</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="rooms-list">
+                    <div class="room-option selected" onclick="selectRoom(this, 'Deluxe Double', 450, 'deluxe')"
+                        data-price="450" data-room="deluxe">
+                        <div class="room-option-img-wrap">
+                            <img src="https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2018/03/15/1456/Hyatt-Regency-Bali-P061-Standard-Twin-Room.jpg/Hyatt-Regency-Bali-P061-Standard-Twin-Room.4x3.jpg"
+                                alt="Deluxe Double Room">
+                        </div>
+                        <div class="room-option-content">
+                            <div class="room-option-header">
+                                <h4>Deluxe Double</h4>
+                                <div class="room-option-price">
+                                    <div class="amt">IDR 450K</div>
+                                    <div class="per">/ night</div>
+                                </div>
+                            </div>
+                            <p>Queen bed · Private bathroom · A/C · Fridge · Free WiFi · Coffee &amp; toiletries</p>
+                        </div>
+                        <div class="room-check"></div>
+                    </div>
+                    <div class="room-option" onclick="selectRoom(this, 'Deluxe Twin', 550, 'deluxe-twin')"
+                        data-price="550" data-room="deluxe-twin">
+                        <div class="room-option-img-wrap">
+                            <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0d/40/9f/7b/deluxe-pool-view-twin.jpg?w=700&h=-1&s=1"
+                                alt="Deluxe Twin Room">
+                        </div>
+                        <div class="room-option-content">
+                            <div class="room-option-header">
+                                <h4>Deluxe Twin</h4>
+                                <div class="room-option-price">
+                                    <div class="amt">IDR 550K</div>
+                                    <div class="per">/ night</div>
+                                </div>
+                            </div>
+                            <p>Two single beds · Private bathroom · A/C · Fridge · Free WiFi · Coffee &amp; toiletries
+                            </p>
+                        </div>
+                        <div class="room-check"></div>
+                    </div>
+                    <div class="room-option" onclick="selectRoom(this, 'Superior Double', 400, 'superior-double')"
+                        data-price="400" data-room="superior-double">
+                        <div class="room-option-img-wrap">
+                            <img src="https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2022/01/12/2053/DPSAZ-P0571-King-Garden-Villa-Overview.jpg/DPSAZ-P0571-King-Garden-Villa-Overview.16x9.jpg"
+                                alt="Superior Double Room">
+                        </div>
+                        <div class="room-option-content">
+                            <div class="room-option-header">
+                                <h4>Superior Double</h4>
+                                <div class="room-option-price">
+                                    <div class="amt">IDR 400K</div>
+                                    <div class="per">/ night</div>
+                                </div>
+                            </div>
+                            <p>Double bed (1.5m) · Large window · A/C · Fan · Desk · Free WiFi</p>
+                        </div>
+                        <div class="room-check"></div>
+                    </div>
+                    <div class="room-option" onclick="selectRoom(this, 'Standard Room', 295, 'standard')"
+                        data-price="295" data-room="standard">
+                        <div class="room-option-img-wrap">
+                            <img src="https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2019/07/10/1536/Hyatt-Regency-Bali-P177-Standard-King-Guestroom.jpg/Hyatt-Regency-Bali-P177-Standard-King-Guestroom.16x9.jpg?imwidth=1920"
+                                alt="Standard Room">
+                        </div>
+                        <div class="room-option-content">
+                            <div class="room-option-header">
+                                <h4>Standard Room</h4>
+                                <div class="room-option-price">
+                                    <div class="amt">IDR 295K</div>
+                                    <div class="per">/ night</div>
+                                </div>
+                            </div>
+                            <p>Compact &amp; cozy · Double bed · Private bathroom · A/C · Fan · Free WiFi</p>
+                        </div>
+                        <div class="room-check"></div>
+                    </div>
+                </div>
+
+                <div class="btn-row">
+                    <button class="btn-terra" onclick="goStep(2)"><span class="btn-text">Continue to Guest Details
+                            →</span></button>
+                </div>
+            </div>
+
+            <!-- STEP 2 -->
+            <div class="step-panel" id="panel-2">
+                <div class="panel-title">Guest Details</div>
+                <div class="panel-subtitle">Please fill in your information to complete the booking.</div>
+                <div class="err-banner" id="err-2">Please fill in all required fields (First Name, Last Name, Email,
+                    Phone).</div>
+
+                <div class="form-grid">
+                    <div class="field-group"><label>First Name *</label><input type="text" placeholder="John"
+                            id="fname"></div>
+                    <div class="field-group"><label>Last Name *</label><input type="text" placeholder="Doe" id="lname">
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="field-group"><label>Email Address *</label><input type="email"
+                            placeholder="john@example.com" id="email"></div>
+                    <div class="field-group"><label>Phone Number *</label><input type="tel"
+                            placeholder="+62 812 345 678" id="phone"></div>
+                </div>
+                <div class="form-grid">
+                    <div class="field-group"><label>Nationality</label><input type="text" placeholder="e.g. Indonesian"
+                            id="nationality"></div>
+                    <div class="field-group">
+                        <label>Estimated Arrival Time</label>
+                        <select id="arrival-time">
+                            <option>Before 12:00</option>
+                            <option selected>14:00 – 16:00</option>
+                            <option>16:00 – 18:00</option>
+                            <option>18:00 – 20:00</option>
+                            <option>After 20:00</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-grid full">
+                    <div class="field-group"><label>Special Requests (optional)</label><textarea
+                            placeholder="e.g. high floor, extra pillows, late check-out, airport pickup..."></textarea>
+                    </div>
+                </div>
+
+                <div class="btn-row">
+                    <button class="btn-ghost" onclick="goStep(1)">← Back</button>
+                    <button class="btn-terra" onclick="goStep(3)"><span class="btn-text">Continue to Payment
+                            →</span></button>
+                </div>
+            </div>
+
+            <!-- STEP 3 -->
+            <div class="step-panel" id="panel-3">
+                <div class="panel-title">Payment</div>
+                <div class="panel-subtitle">Your reservation is almost confirmed. Choose a payment method to complete
+                    your booking.</div>
+
+                <div class="payment-methods">
+                    <div class="pay-method selected" id="pay-card" onclick="selectPayment('card')">
+                        <div class="pay-icon">💳</div><span>Credit Card</span>
+                    </div>
+                    <div class="pay-method" id="pay-bank" onclick="selectPayment('bank')">
+                        <div class="pay-icon">🏦</div><span>Bank Transfer</span>
+                    </div>
+                    <div class="pay-method" id="pay-hotel" onclick="selectPayment('hotel')">
+                        <div class="pay-icon">🏨</div><span>Pay at Hotel</span>
+                    </div>
+                </div>
+
+                <div class="pay-panel show" id="panel-card">
+                    <div class="card-fields">
+                        <div class="field-group"><label>Cardholder Name</label><input type="text"
+                                placeholder="Name on card" id="card-name"></div>
+                        <div class="field-group"><label>Card Number</label><input type="text"
+                                placeholder="1234 5678 9012 3456" maxlength="19" id="card-num"
+                                oninput="formatCard(this)"></div>
+                        <div class="card-row">
+                            <div class="field-group"><label>Expiry Date</label><input type="text" placeholder="MM / YY"
+                                    maxlength="7" oninput="formatExpiry(this)"></div>
+                            <div class="field-group"><label>CVV</label><input type="text" placeholder="123"
+                                    maxlength="4"></div>
+                            <div class="field-group"><label>Billing Country</label><input type="text"
+                                    placeholder="Indonesia"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="pay-panel" id="panel-bank">
+                    <div class="pay-info-box">
+                        <h4>Bank Transfer Details</h4>
+                        <p>Please transfer the full amount before check-in and send proof of payment to
+                            <strong>info@lautebali.com</strong> or WhatsApp <strong>+62
+                                812-345-678</strong>.<br><br><strong>Bank:</strong> BCA Sanur Branch<br><strong>Account
+                                Name:</strong> LAUTÉ Hotel & Resort<br><strong>Account Number:</strong>
+                            1234567890<br><strong>SWIFT Code:</strong> CENAIDJA<br><br>Please use your booking reference
+                            as the payment note.
+                        </p>
+                    </div>
+                </div>
+                <div class="pay-panel" id="panel-hotel">
+                    <div class="pay-info-box">
+                        <h4>Pay at Hotel</h4>
+                        <p>You can pay in full upon arrival. We accept <strong>cash (IDR or USD)</strong> and major
+                            credit cards.<br><br>Please note that a valid ID or passport may be required to hold the
+                            reservation.<br><br><strong>Check-in:</strong> From 14:00 · <strong>Check-out:</strong> By
+                            12:00<br><strong>Reception:</strong> +62 812-345-678</p>
+                    </div>
+                </div>
+
+                <div class="btn-row">
+                    <button class="btn-ghost" onclick="goStep(2)">← Back</button>
+                    <button class="btn-terra" id="confirm-btn" onclick="confirmBooking()">
+                        <div class="spinner"></div><span class="btn-text">Confirm Booking ✓</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 4 -->
+            <div class="step-panel" id="panel-4">
+                <div class="success-screen">
+                    <div class="success-icon">🎉</div>
+                    <h2>Booking Confirmed!</h2>
+                    <p>Thank you for choosing LAUTÉ Hotel & Resort. We look forward to welcoming you to Sanur, Bali.</p>
+                    <div class="booking-ref">
+                        <div class="ref-label">Your Booking Reference</div>
+                        <div class="ref-num" id="ref-num">LAU-2024-0001</div>
+                    </div>
+                    <p style="margin-bottom:28px;color:var(--muted);font-size:0.85rem;line-height:1.8;">A confirmation
+                        email will be sent to your address. For questions, contact us at <a href="tel:+62812345678"
+                            style="color:var(--terra);">+62 812-345-678</a>.</p>
+                    <a href="index.html" class="btn-terra" style="display:inline-block;text-decoration:none;">Back to
+                        Homepage</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <span><i class="far fa-copyright"></i> 2024 LAUTÉ Hotel & Resort · Sanur, Bali, Indonesia</span>
+        <span><a href="tel:+62812345678"><i class="fas fa-phone" style="margin-right:4px;font-size:0.7rem;"></i> +62
+                812-345-678</a> · <a href="index.html"><i class="fas fa-home"
+                    style="margin-right:4px;font-size:0.7rem;"></i> Back to Home</a></span>
+    </footer>
+
+    <script>
+        let currentStep = 1;
+        let selectedRoom = 'Deluxe Double';
+        let selectedPrice = 450;
+        let selectedMethod = 'card';
+
+        const roomImgs = {
+            'Deluxe Double': 'https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2018/03/15/1456/Hyatt-Regency-Bali-P061-Standard-Twin-Room.jpg/Hyatt-Regency-Bali-P061-Standard-Twin-Room.4x3.jpg',
+            'Deluxe Twin': 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0d/40/9f/7b/deluxe-pool-view-twin.jpg?w=700&h=-1&s=1',
+            'Superior Double': 'https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2022/01/12/2053/DPSAZ-P0571-King-Garden-Villa-Overview.jpg/DPSAZ-P0571-King-Garden-Villa-Overview.16x9.jpg',
+            'Standard Room': 'https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2019/07/10/1536/Hyatt-Regency-Bali-P177-Standard-King-Guestroom.jpg/Hyatt-Regency-Bali-P177-Standard-King-Guestroom.16x9.jpg?imwidth=1920',
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const roomParam = params.get('room');
+        if (roomParam) {
+            const roomMap = {
+                'deluxe': { name: 'Deluxe Double', price: 450 },
+                'deluxe-twin': { name: 'Deluxe Twin', price: 550 },
+                'superior-double': { name: 'Superior Double', price: 400 },
+                'standard': { name: 'Standard Room', price: 275 },
+            };
+            if (roomMap[roomParam]) {
+                const r = roomMap[roomParam];
+                selectedRoom = r.name;
+                selectedPrice = r.price;
+                document.querySelectorAll('.room-option').forEach(el => {
+                    el.classList.remove('selected');
+                    if (el.dataset.room === roomParam) el.classList.add('selected');
+                });
+            }
+        }
+
+        const today = new Date();
+        const todayStr = today.toISOString().split('T')[0];
+        const tomorrow = new Date(today); tomorrow.setDate(today.getDate() + 1);
+        const dayAfter = new Date(today); dayAfter.setDate(today.getDate() + 3);
+        document.getElementById('checkin').min = todayStr;
+        document.getElementById('checkin').value = tomorrow.toISOString().split('T')[0];
+        document.getElementById('checkout').min = tomorrow.toISOString().split('T')[0];
+        document.getElementById('checkout').value = dayAfter.toISOString().split('T')[0];
+        updateSummary();
+
+        function onDateChange() {
+            const ci = document.getElementById('checkin').value;
+            const co = document.getElementById('checkout').value;
+            if (ci) {
+                const minCo = new Date(ci); minCo.setDate(minCo.getDate() + 1);
+                document.getElementById('checkout').min = minCo.toISOString().split('T')[0];
+                if (co && new Date(co) <= new Date(ci)) {
+                    document.getElementById('checkout').value = minCo.toISOString().split('T')[0];
+                }
+            }
+            clearErr(1);
+            updateSummary();
+        }
+
+        function goStep(n) {
+            if (n > currentStep) {
+                if (currentStep === 1 && !validateStep1()) return;
+                if (currentStep === 2 && !validateStep2()) return;
+            }
+            const prev = currentStep;
+            document.getElementById('panel-' + prev).classList.remove('active');
+            document.getElementById('prog-' + prev).classList.remove('active');
+            for (let i = 1; i <= 3; i++) {
+                const div = document.getElementById('div-' + i);
+                div.classList.remove('active');
+                if (n > i) div.classList.add('active');
+            }
+            if (n > prev) { document.getElementById('prog-' + prev).classList.add('done'); }
+            else {
+                document.getElementById('prog-' + prev).classList.remove('done');
+                for (let i = prev + 1; i <= 4; i++) document.getElementById('prog-' + i).classList.remove('done');
+            }
+            currentStep = n;
+            document.getElementById('panel-' + n).classList.add('active');
+            document.getElementById('prog-' + n).classList.add('active');
+            document.getElementById('prog-' + n).classList.remove('done');
+            if (n === 4) {
+                document.getElementById('ref-num').textContent = 'LAU-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function validateStep1() {
+            const ci = document.getElementById('checkin').value;
+            const co = document.getElementById('checkout').value;
+            const todayDate = new Date(new Date().toISOString().split('T')[0]);
+            let ok = true;
+            if (!ci || !co) ok = false;
+            else if (new Date(ci) < todayDate) ok = false;
+            else if (new Date(co) <= new Date(ci)) ok = false;
+            if (!ok) {
+                document.getElementById('err-1').textContent = 'Please select valid check-in and check-out dates (check-out must be after check-in).';
+                showErr(1); return false;
+            }
+            clearErr(1); return true;
+        }
+
+        function validateStep2() {
+            const fname = document.getElementById('fname').value.trim();
+            const lname = document.getElementById('lname').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const fields = [
+                { el: 'fname', ok: fname.length > 0 },
+                { el: 'lname', ok: lname.length > 0 },
+                { el: 'email', ok: emailRe.test(email) },
+                { el: 'phone', ok: phone.length > 4 },
+            ];
+            let allOk = true;
+            fields.forEach(f => {
+                const el = document.getElementById(f.el);
+                if (!f.ok) { el.classList.add('invalid'); allOk = false; }
+                else { el.classList.remove('invalid'); }
+            });
+            if (!allOk) {
+                let msg = 'Please fill in all required fields';
+                if (!emailRe.test(email) && email) msg = 'Please enter a valid email address.';
+                document.getElementById('err-2').textContent = msg;
+                showErr(2); return false;
+            }
+            clearErr(2); return true;
+        }
+
+        function showErr(step) { document.getElementById('err-' + step).classList.add('show'); }
+        function clearErr(step) { document.getElementById('err-' + step).classList.remove('show'); }
+
+        function selectRoom(el, name, price, roomKey) {
+            document.querySelectorAll('.room-option').forEach(r => r.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedRoom = name;
+            selectedPrice = price;
+            document.getElementById('sum-room').textContent = name;
+            document.getElementById('sum-img').src = roomImgs[name] || '';
+            updateSummary();
+            clearErr(1);
+        }
+
+        function selectPayment(method) {
+            selectedMethod = method;
+            document.querySelectorAll('.pay-method').forEach(m => m.classList.remove('selected'));
+            document.getElementById('pay-' + method).classList.add('selected');
+            document.querySelectorAll('.pay-panel').forEach(p => p.classList.remove('show'));
+            document.getElementById('panel-' + method).classList.add('show');
+        }
+
+        function formatCard(input) {
+            let v = input.value.replace(/\D/g, '').substring(0, 16);
+            input.value = v.replace(/(.{4})/g, '$1 ').trim();
+        }
+
+        function formatExpiry(input) {
+            let v = input.value.replace(/\D/g, '').substring(0, 4);
+            if (v.length >= 3) v = v.substring(0, 2) + ' / ' + v.substring(2);
+            input.value = v;
+        }
+
+        function confirmBooking() {
+            const btn = document.getElementById('confirm-btn');
+            btn.classList.add('loading');
+            btn.disabled = true;
+            setTimeout(() => { btn.classList.remove('loading'); btn.disabled = false; goStep(4); }, 1800);
+        }
+
+        function formatIDR(amount) { return 'IDR ' + amount.toLocaleString('id-ID') + 'K'; }
+
+        function updateSummary() {
+            const ci = document.getElementById('checkin').value;
+            const co = document.getElementById('checkout').value;
+            const guests = document.getElementById('guests').value;
+            document.getElementById('sum-guests').textContent = guests;
+            document.getElementById('sum-room').textContent = selectedRoom;
+            document.getElementById('sum-img').src = roomImgs[selectedRoom] || '';
+            if (ci && co) {
+                const d1 = new Date(ci), d2 = new Date(co);
+                if (d2 > d1) {
+                    const nights = Math.round((d2 - d1) / 86400000);
+                    const subtotal = selectedPrice * nights;
+                    const tax = Math.round(subtotal * 0.11);
+                    const total = subtotal + tax;
+                    document.getElementById('sum-checkin').textContent = d1.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+                    document.getElementById('sum-checkout').textContent = d2.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+                    document.getElementById('sum-nights').textContent = nights + ' night' + (nights > 1 ? 's' : '');
+                    document.getElementById('sum-rate-label').textContent = 'IDR ' + selectedPrice + 'K × ' + nights + ' night' + (nights > 1 ? 's' : '');
+                    document.getElementById('sum-subtotal').textContent = formatIDR(subtotal);
+                    document.getElementById('sum-tax').textContent = formatIDR(tax);
+                    document.getElementById('sum-total').textContent = formatIDR(total);
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>
